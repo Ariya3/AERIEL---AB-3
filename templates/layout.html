@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - AERIAL</title>
+    <link rel="stylesheet" type="text/css" href="\static\content\site.css">
+    <link rel="stylesheet" type="text/css" href="\static\content\bootstrap.css">
+</head>
+
+<body >
+
+    <div style="display: flex; flex-direction: column; height: 100vh; overflow: hidden;">
+
+        <!--DO NOT TOUCH NAV-->
+        <nav
+            style="padding: 10px 20px; background-color: #6B1B88; color: white; display: flex; justify-content: space-between; align-items: center;">
+            <div class="nav-brand" style="font-size: 3rem; font-weight: bold;">A.E.R.I.A.L.</div>
+        </nav>
+
+        <!--Main Body-->
+        <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 20px; padding-right:20px; background-color: black; color: white">
+            <div>
+
+                <!--Middle Pannels-->
+                <div style="display: flex; height: 100%; object-fit: fill;">
+                    <div style="display:flex; flex: 1; padding: right 20px; height: 100%; gap: 0px 20px;">
+
+                        <!--Left Pannel-->
+                        <div class="float">
+                            <div>
+                                <h1>AERIAL's Response</h1>
+                                <p>{{ data }}</p>
+                            </div>
+                        </div>
+
+                        <!--Right Pannel-->
+                        <div class="camera-background">
+                            <iframe id="view" src="/mjpeg" width="640px" height="360px" allow="autoplay"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!--Bottom Pannel / Nav Menu-->
+        <div>
+            <div style="height: 100px; width: 100%; background-color:#505050; border: 1px solid #ccc; padding: 20px;">
+                <div style="display:flex; height: 100%; width: 100%;">
+                    <form action="/" method="POST">
+                        <input type="text" name="user_input" placeholder="Enter questions here"
+                            style="padding: 10px; font-size: 18px;">
+                        <input type="submit" value="Send" style="padding: 10px; font-size: 18px;">
+                    </form>
+                    <div style="place-items:center end;">
+                            <button id="b-color" onclick="setMode('color')">OpenCV Color</button>
+                            <button id="b-yolo" onclick="setMode('yolo')">YOLO Objects</button>
+                            <button id="b-both" onclick="setMode('both')">Both</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+      async function refreshMode(){
+        const r=await fetch('/get_mode');
+        const j=await r.json();
+        const m=j.mode||'color';
+        
+        document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+        const el=document.getElementById('b-'+m);
+
+        if(el){
+          el.classList.add('active');
+        }
+      }
+      async function setMode(m){
+        await fetch('/set_mode?m='+m);
+        await refreshMode();
+        const f=document.getElementById('view');
+        f.src='/mjpeg?ts='+(Date.now());
+      }
+      refreshMode();
+      document.addEventListener('keydown',e=> {
+        if(e.key==='1') {
+          setMode('color');
+        }
+        
+        if(e.key==='2') {
+          setMode('yolo');
+        }
+        
+        if(e.key==='3') {
+          setMode('both');
+        }
+      });
+      
+      setInterval(refreshMode,3000);
+    </script>
+</body>
+</html>

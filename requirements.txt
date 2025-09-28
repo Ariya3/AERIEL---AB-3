@@ -1,0 +1,7 @@
+flask
+numpy
+torch
+ultralytics
+onnxruntime
+opencv-python
+opencv-contrib-python
