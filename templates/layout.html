@@ -17,7 +17,11 @@
         <nav
             style="padding: 10px 20px; background-color: #6B1B88; color: white; display: flex; justify-content: space-between; align-items: center;">
             <div class="nav-brand" style="font-size: 3rem; font-weight: bold;">A.E.R.I.A.L.</div>
-        </nav>
+            <div style="place-items:center end;">
+            <button id="b-color" onclick="setMode('color')">OpenCV Color</button>
+            <button id="b-yolo" onclick="setMode('yolo')">YOLO Objects</button>
+            <button id="b-both" onclick="setMode('both')">Both</button>
+          </nav>
 
         <!--Main Body-->
         <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 20px; padding-right:20px; background-color: black; color: white">
@@ -29,7 +33,7 @@
 
                         <!--Left Pannel-->
                         <div class="float">
-                            <div>
+                            <div class="info-content">
                                 <h1>AERIAL's Response</h1>
                                 <p>{{ data }}</p>
                             </div>
@@ -53,10 +57,6 @@
                             style="padding: 10px; font-size: 18px;">
                         <input type="submit" value="Send" style="padding: 10px; font-size: 18px;">
                     </form>
-                    <div style="place-items:center end;">
-                            <button id="b-color" onclick="setMode('color')">OpenCV Color</button>
-                            <button id="b-yolo" onclick="setMode('yolo')">YOLO Objects</button>
-                            <button id="b-both" onclick="setMode('both')">Both</button>
                     </div>
                 </div>
             </div>

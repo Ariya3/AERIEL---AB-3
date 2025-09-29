@@ -1,3 +1,4 @@
+import flask
 from flask import Blueprint, Response, render_template, request, jsonify
 from camera import Camera
 from detectors.color import ColorDetector

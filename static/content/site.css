@@ -51,10 +51,10 @@ input[type="checkbox"].input-validation-error {
 }
 
 .camera-background {
-  /* justify-items: center;
+  justify-items: center;
   background-color: rgb(255 255 255 / 50%);
   border: 1px solid black;
-  padding: 20px; */
+  padding: 20px;
 }
 
 /* 1280px / 720px
